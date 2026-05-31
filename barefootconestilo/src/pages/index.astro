@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { Image } from 'astro:assets';
-import heroImg from '../assets/hero.png';
+import heroImg from '../assets/hero-wide.png';
 import lifestyleMar from '../assets/lifestyle-mar.png';
 import lifestyleCiudad from '../assets/lifestyle-ciudad.png';
 
@@ -28,74 +28,60 @@ const needs = [
 	<body>
 		<Header />
 
-		<!-- ── 1. HERO ── -->
+		<!-- ── 1. HERO FULL-BLEED ── -->
 		<section class="hero">
-			<div class="hero-text">
-				<h1>Libertad para tus pies.<br/><em>Estilo para tu vida.</em></h1>
-				<p class="hero-sub">
-					Zapatos barefoot con estilo para mujeres que quieren cuidarse sin renunciar a la estética.
-				</p>
-				<div class="hero-actions">
-					<a href="/blog" class="btn-dark">Descubrir mis favoritos</a>
-					<a href="/que-es-el-barefoot" class="btn-outline">¿Qué es el barefoot?</a>
+			<Image src={heroImg} alt="Tres amigas en una terraza mediterránea con zapatos barefoot" class="hero-img" />
+			<div class="hero-overlay">
+				<div class="hero-text">
+					<h1>Libertad para tus pies.<br/><em>Estilo para tu vida.</em></h1>
+					<p class="hero-sub">Zapatos barefoot con estilo para mujeres que quieren cuidarse sin renunciar a la estética.</p>
+					<a href="/blog" class="btn-hero">Descubrir mis favoritos</a>
 				</div>
-			</div>
-			<div class="hero-img-wrap">
-				<Image src={heroImg} alt="Tres amigas en una terraza con zapatos barefoot elegantes" class="hero-img" />
 			</div>
 		</section>
 
 		<!-- ── 2. ¿TE SUENA? ── -->
 		<section class="tesuena">
-			<div class="container">
-				<div class="tesuena-inner">
-					<div class="tesuena-text">
-						<p class="eyebrow">Cuéntame</p>
-						<h2>¿Te suena?</h2>
-						<ul class="checks">
-							<li>Te quitas los zapatos nada más llegar a casa.</li>
-							<li>Tus dedos parecen vivir unos encima de otros.</li>
-							<li>Te encantan los zapatos bonitos, pero tus pies no opinan lo mismo.</li>
-							<li>Has oído hablar del barefoot, pero todo lo que encuentras parece sacado de una excursión al monte.</li>
-						</ul>
-						<p class="tesuena-close">Si has respondido sí a alguna de estas preguntas, estás en el lugar adecuado.</p>
-					</div>
-					<div class="tesuena-img-wrap">
-						<Image src={lifestyleCiudad} alt="Mujer caminando con estilo por la ciudad" class="tesuena-img" />
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- ── 3. LA HISTORIA DE TUS PIES ── -->
-		<section class="pies">
 			<div class="container-narrow">
-				<p class="eyebrow">Una carta especial</p>
-				<h2>La historia contada por tus pies</h2>
-				<div class="carta">
-					<p>Hola.</p>
-					<p>Somos tus pies.</p>
-					<p>Llevamos décadas cargando contigo.</p>
-					<p>Hemos sobrevivido a tacones imposibles. A punteras estrechas. A zapatos comprados porque eran monos. Y a otros comprados porque estaban rebajados.</p>
-					<p>Un día descubriste el barefoot.</p>
-					<p>Y pensamos: <strong>"Por fin."</strong></p>
-					<p>Pero entonces empezó otro problema.</p>
-					<p>Parecía que para cuidar los pies había que vestir como si fueras a hacer senderismo permanente.</p>
-					<p>Así que te pusiste a buscar. Y a buscar. Y a buscar.</p>
-					<p>Horas de scroll. Tiendas sospechosas. Marcas desconocidas. Fotos horribles.</p>
-					<p>Y de toda esa búsqueda nace esta web.</p>
-					<p><strong>Para que tú no tengas que pasar por lo mismo.</strong></p>
-					<p class="firma">Firmado: <em>Tus pies.</em></p>
+				<p class="eyebrow">Cuéntame</p>
+				<h2>¿Te suena?</h2>
+				<ul class="tesuena-list">
+					<li>Te quitas los zapatos nada más llegar a casa.</li>
+					<li>Tus pies terminan doloridos después de caminar.</li>
+					<li>Te encantan los zapatos bonitos, pero no siempre son cómodos.</li>
+					<li>Y cuando descubres el barefoot… todo parece demasiado deportivo o poco favorecedor.</li>
+				</ul>
+				<p class="tesuena-cierre">Si has respondido sí a alguna de estas, estás en el lugar adecuado.</p>
+			</div>
+		</section>
+
+		<!-- ── 3. HISTORIA ── -->
+		<section class="historia">
+			<div class="historia-inner">
+				<div class="historia-img-wrap">
+					<Image src={lifestyleCiudad} alt="Mujer caminando con estilo por la ciudad" class="historia-img" />
+				</div>
+				<div class="historia-texto">
+					<p class="eyebrow">Mi historia</p>
+					<h2>Me dolían los pies.<br/>Y quería seguir<br/>vistiéndome bien.</h2>
+					<div class="carta">
+						<p>Hola. Somos tus pies.</p>
+						<p>Llevamos décadas cargando contigo. Hemos sobrevivido a tacones imposibles, a punteras estrechas, a zapatos comprados porque eran monos.</p>
+						<p>Un día descubriste el barefoot. Y pensamos: <strong>"Por fin."</strong></p>
+						<p>Pero para cuidar los pies había que vestir como si fueras de senderismo permanente. Horas de scroll. Tiendas sospechosas.</p>
+						<p><strong>De esa búsqueda nace esta web.</strong></p>
+						<p class="firma">— Tus pies.</p>
+					</div>
+					<a href="/about" class="btn-link">Leer la historia completa →</a>
 				</div>
 			</div>
 		</section>
 
-		<!-- ── 4. MIS FAVORITOS POR NECESIDAD ── -->
+		<!-- ── 4. FAVORITOS ── -->
 		<section class="favoritos">
 			<div class="container">
 				<p class="eyebrow">Selección editorial</p>
-				<h2>Mis favoritos</h2>
-				<p class="favoritos-sub">No busques por marca. Busca por lo que necesitas.</p>
+				<h2>No busques por marca.<br/>Busca por lo que necesitas.</h2>
 				<div class="needs-grid">
 					{needs.map((need, i) => (
 						<a href={need.href} class="need-card">
@@ -112,57 +98,27 @@ const needs = [
 		<section class="leadmagnet">
 			<div class="leadmagnet-inner">
 				<div class="leadmagnet-img-wrap">
-					<Image src={lifestyleMar} alt="Mujer con estilo junto al mar con sandalias barefoot" class="leadmagnet-img" />
+					<Image src={lifestyleMar} alt="Mujer elegante junto al mar con sandalias barefoot" class="leadmagnet-img" />
 				</div>
-				<div class="leadmagnet-text">
-					<p class="eyebrow">Descarga gratuita</p>
-					<h2>Los 7 zapatos barefoot que sí me pondría para salir a cenar</h2>
-					<p>
-						Un PDF corto y muy visual con mis 7 modelos favoritos para una noche especial.
-						Fotos, enlaces, marcas, precios y pros y contras. Lo que tu clienta quiere saber, sin rodeos.
-					</p>
+				<div class="leadmagnet-texto">
+					<p class="eyebrow eyebrow-light">Descarga gratuita</p>
+					<h2 class="lm-titulo">Los 7 zapatos barefoot que sí me pondría para salir a cenar</h2>
+					<p class="lm-desc">Un PDF corto y muy visual. Fotos, precios, marcas y pros y contras honestos.</p>
 					<ul class="lm-lista">
 						<li>7 modelos seleccionados a mano</li>
 						<li>Con fotos, precio y dónde comprar</li>
 						<li>Pros y contras honestos</li>
 					</ul>
 					<form class="lm-form" action="#" method="post">
-						<input type="email" name="email" placeholder="tu@email.com" required aria-label="Email" />
+						<input type="email" name="email" placeholder="tu@email.com" required />
 						<button type="submit">Quiero el PDF gratis</button>
 					</form>
-					<p class="lm-note">Sin spam. Solo lo bueno.</p>
+					<p class="lm-nota">Sin spam. Solo lo bueno.</p>
 				</div>
 			</div>
 		</section>
 
-		<!-- ── 6. EMPIEZA AQUÍ ── -->
-		<section class="guia">
-			<div class="container-narrow guia-inner">
-				<p class="eyebrow">Si eres nueva aquí</p>
-				<h2>Empieza aquí si eres nueva en el barefoot</h2>
-				<div class="guia-grid">
-					<div class="guia-item">
-						<span class="guia-num">1</span>
-						<p>Qué significa realmente barefoot (y qué no es).</p>
-					</div>
-					<div class="guia-item">
-						<span class="guia-num">2</span>
-						<p>Cómo empezar sin equivocarte ni lesionarte.</p>
-					</div>
-					<div class="guia-item">
-						<span class="guia-num">3</span>
-						<p>Cuáles son los errores más frecuentes al empezar.</p>
-					</div>
-					<div class="guia-item">
-						<span class="guia-num">4</span>
-						<p>Qué modelos recomiendo para principiantes.</p>
-					</div>
-				</div>
-				<a href="/guia-principiantes" class="btn-dark">Leer la guía completa</a>
-			</div>
-		</section>
-
-		<!-- ── 7. NEWSLETTER ── -->
+		<!-- ── 6. NEWSLETTER ── -->
 		<section class="newsletter-wrap">
 			<div class="container-narrow">
 				<Newsletter variant="full" />
@@ -174,411 +130,297 @@ const needs = [
 </html>
 
 <style>
-	/* ── BASE ── */
+	/* ── UTILIDADES ── */
 	.container {
 		max-width: 1100px;
 		margin: 0 auto;
 		padding: 0 2em;
 	}
 	.container-narrow {
-		max-width: 720px;
+		max-width: 680px;
 		margin: 0 auto;
 		padding: 0 2em;
 	}
 	.eyebrow {
+		display: block;
+		font-family: var(--font-sans);
 		font-size: 0.72em;
-		letter-spacing: 0.18em;
+		font-weight: 500;
+		letter-spacing: 0.2em;
 		text-transform: uppercase;
 		color: var(--accent);
-		margin-bottom: 0.5em;
-		display: block;
+		margin-bottom: 1em;
 	}
-	.btn-dark {
+	.eyebrow-light { color: rgba(255,255,255,0.55); }
+	.btn-link {
+		display: inline-block;
+		color: var(--accent);
+		font-family: var(--font-sans);
+		font-size: 0.9em;
+		font-weight: 500;
+		text-decoration: none;
+		border-bottom: 1px solid var(--accent);
+		padding-bottom: 2px;
+		transition: color 0.2s, border-color 0.2s;
+	}
+	.btn-link:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
+
+	/* ── HERO ── */
+	.hero {
+		position: relative;
+		width: 100%;
+		height: 92vh;
+		min-height: 500px;
+		overflow: hidden;
+		background: #d9c4b0;
+	}
+	.hero-img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center center;
+		border-radius: 0;
+		opacity: 0.92;
+	}
+	.hero-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to right,
+			rgba(40,20,8,0.85) 0%,
+			rgba(40,20,8,0.75) 20%,
+			rgba(40,20,8,0.4) 42%,
+			rgba(40,20,8,0.05) 58%,
+			transparent 70%
+		);
+		display: flex;
+		align-items: center;
+		padding: 4em 6vw;
+	}
+	.hero-text { max-width: 620px; }
+	.hero h1 {
+		font-family: var(--font-serif);
+		font-size: clamp(40px, 5.5vw, 72px);
+		font-weight: 400;
+		color: white;
+		line-height: 1.1;
+		margin-bottom: 0.5em;
+	}
+	.hero h1 em { font-style: italic; color: rgba(255,255,255,0.82); }
+	.hero-sub {
+		color: rgba(255,255,255,0.78);
+		font-size: clamp(16px, 1.2vw, 18px);
+		line-height: 1.65;
+		max-width: 460px;
+		margin-bottom: 2em;
+	}
+	.btn-hero {
 		display: inline-block;
 		background: var(--accent);
 		color: white;
 		font-family: var(--font-sans);
 		font-weight: 500;
-		padding: 0.9em 2.2em;
+		font-size: 0.9em;
+		letter-spacing: 0.05em;
+		padding: 1em 2.4em;
 		border-radius: 3px;
 		text-decoration: none;
-		font-size: 0.9em;
-		letter-spacing: 0.04em;
 		transition: background 0.2s;
 	}
-	.btn-dark:hover { background: var(--accent-dark); color: white; }
-	.btn-outline {
-		display: inline-block;
-		color: var(--color-title);
-		border: 1.5px solid var(--color-title);
-		font-family: var(--font-sans);
-		font-weight: 500;
-		padding: 0.9em 2.2em;
-		border-radius: 3px;
-		text-decoration: none;
-		font-size: 0.9em;
-		transition: all 0.2s;
-	}
-	.btn-outline:hover { background: var(--color-title); color: white; }
-
-	/* ── HERO ── */
-	.hero {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		background: var(--bg-cream);
-	}
-	.hero-text {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		padding: 5em 4em 5em 6vw;
-	}
-	.hero h1 {
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: clamp(42px, 5vw, 72px);
-		font-weight: 400;
-		line-height: 1.1;
-		color: var(--color-title);
-		margin-bottom: 0.6em;
-		letter-spacing: -0.01em;
-	}
-	.hero h1 em {
-		font-style: italic;
-		color: var(--accent);
-	}
-	.hero-sub {
-		font-size: 1.05em;
-		color: var(--color-body);
-		line-height: 1.7;
-		max-width: 400px;
-		margin-bottom: 2em;
-	}
-	.hero-actions {
-		display: flex;
-		gap: 1em;
-		flex-wrap: wrap;
-	}
-	.hero-img-wrap {
-		background: #e8d9cc;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		overflow: hidden;
-	}
-	.hero-img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		border-radius: 0;
-		display: block;
-	}
+	.btn-hero:hover { background: var(--accent-dark); color: white; }
 
 	/* ── ¿TE SUENA? ── */
 	.tesuena {
-		padding: 6em 0;
+		padding: 8em 0;
 		background: white;
-		border-bottom: 1px solid var(--border);
+		text-align: center;
 	}
-	.tesuena-inner {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 5em;
-		align-items: center;
-	}
-	.tesuena-text h2 {
-		font-size: 2.4em;
+	.tesuena h2 {
+		font-size: clamp(34px, 4vw, 50px);
 		color: var(--color-title);
-		margin-bottom: 1em;
-		letter-spacing: -0.02em;
+		margin-bottom: 1.5em;
 	}
-	.checks {
+	.tesuena-list {
 		list-style: none;
 		padding: 0;
-		margin-bottom: 1.5em;
+		margin: 0 0 2.5em;
+		text-align: left;
 	}
-	.checks li {
-		padding: 0.8em 0;
-		border-bottom: 1px solid var(--border);
-		font-size: 1em;
+	.tesuena-list li {
+		font-family: var(--font-serif);
+		font-size: clamp(18px, 2vw, 24px);
+		font-style: italic;
 		color: var(--color-body);
-		padding-left: 1.8em;
-		position: relative;
+		padding: 1em 0;
+		border-bottom: 1px solid var(--border);
+		line-height: 1.5;
 	}
-	.checks li::before {
-		content: '—';
-		position: absolute;
-		left: 0;
-		color: var(--accent);
-		font-weight: 700;
-	}
-	.tesuena-close {
+	.tesuena-list li:first-child { border-top: 1px solid var(--border); }
+	.tesuena-cierre {
 		font-size: 1em;
-		color: var(--accent);
 		font-weight: 600;
+		color: var(--accent);
 		margin: 0;
-	}
-	.tesuena-img-wrap {
-		overflow: hidden;
-		border-radius: 4px;
-	}
-	.tesuena-img {
-		width: 100%;
-		aspect-ratio: 4/5;
-		object-fit: cover;
-		border-radius: 4px;
-		display: block;
+		text-align: center;
 	}
 
-	/* ── CARTA DE LOS PIES ── */
-	.pies {
-		padding: 6em 0;
-		background: var(--bg-cream);
-		border-bottom: 1px solid var(--border);
+	/* ── HISTORIA ── */
+	.historia { background: var(--bg-cream); }
+	.historia-inner {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: 600px;
 	}
-	.pies h2 {
-		font-size: 2em;
+	.historia-img-wrap { overflow: hidden; }
+	.historia-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		border-radius: 0;
+		display: block;
+	}
+	.historia-texto {
+		padding: 6em 5em;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	.historia-texto h2 {
+		font-size: clamp(26px, 2.8vw, 38px);
 		color: var(--color-title);
 		margin-bottom: 1.5em;
-		letter-spacing: -0.02em;
+		line-height: 1.2;
 	}
-	.carta {
-		background: white;
-		border-radius: 6px;
-		padding: 3em 3.5em;
-		border-left: 4px solid var(--accent);
-		box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-	}
+	.carta { margin-bottom: 2em; }
 	.carta p {
-		font-size: 1.05em;
+		font-size: 0.95em;
 		color: var(--color-body);
 		line-height: 1.8;
-		margin-bottom: 0.8em;
+		margin-bottom: 0.6em;
 	}
-	.carta p:last-child { margin-bottom: 0; }
-	.firma {
-		margin-top: 2em !important;
-		color: var(--accent) !important;
-		font-size: 1em !important;
-	}
+	.firma { margin-top: 1.2em !important; color: var(--accent) !important; font-style: italic; }
 
 	/* ── FAVORITOS ── */
 	.favoritos {
-		padding: 6em 0;
+		padding: 8em 0;
 		background: white;
-		border-bottom: 1px solid var(--border);
 	}
 	.favoritos h2 {
-		font-size: 2.4em;
+		font-size: clamp(28px, 3vw, 42px);
 		color: var(--color-title);
-		margin-bottom: 0.3em;
-		letter-spacing: -0.02em;
-	}
-	.favoritos-sub {
-		color: var(--color-muted);
-		font-size: 1em;
 		margin-bottom: 2em;
+		line-height: 1.2;
 	}
 	.needs-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 0;
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: 4px;
 		overflow: hidden;
 	}
 	.need-card {
 		display: flex;
 		align-items: center;
 		gap: 1.2em;
-		padding: 1.4em 1.8em;
+		padding: 1.6em 2em;
 		text-decoration: none;
 		color: var(--color-title);
 		border-bottom: 1px solid var(--border);
 		border-right: 1px solid var(--border);
 		transition: background 0.15s;
+		min-height: 64px;
 	}
 	.need-card:hover { background: var(--bg-cream); }
 	.need-card:nth-child(even) { border-right: none; }
 	.need-card:nth-last-child(-n+2) { border-bottom: none; }
-	.need-num {
-		font-size: 0.75em;
-		color: var(--accent);
-		font-weight: 700;
-		letter-spacing: 0.05em;
-		flex-shrink: 0;
-	}
-	.need-label {
-		font-size: 0.95em;
-		font-weight: 500;
-		flex: 1;
-	}
-	.need-arrow {
-		color: #bbb;
-		font-size: 1em;
-		transition: color 0.15s, transform 0.15s;
-	}
+	.need-num { font-size: 0.72em; color: var(--accent); font-weight: 600; letter-spacing: 0.05em; flex-shrink: 0; }
+	.need-label { font-size: 0.95em; font-weight: 500; flex: 1; }
+	.need-arrow { color: #ccc; transition: color 0.15s, transform 0.15s; }
 	.need-card:hover .need-arrow { color: var(--accent); transform: translateX(4px); }
 
 	/* ── LEAD MAGNET ── */
-	.leadmagnet {
-		background: var(--color-title);
-	}
+	.leadmagnet { background: var(--color-title); }
 	.leadmagnet-inner {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		min-height: 560px;
 	}
-	.leadmagnet-img-wrap {
-		overflow: hidden;
-	}
-	.leadmagnet-img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-		border-radius: 0;
-		display: block;
-	}
-	.leadmagnet-text {
-		padding: 5em 4em;
+	.leadmagnet-img-wrap { overflow: hidden; }
+	.leadmagnet-img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; display: block; }
+	.leadmagnet-texto {
+		padding: 5em 4.5em;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 	}
-	.leadmagnet-text .eyebrow { color: var(--accent); }
-	.leadmagnet-text h2 {
-		font-size: 1.7em;
+	.lm-titulo {
+		font-size: clamp(22px, 2.2vw, 32px);
 		color: white;
 		line-height: 1.3;
 		margin-bottom: 0.8em;
-		letter-spacing: -0.01em;
 	}
-	.leadmagnet-text p {
-		color: rgba(255,255,255,0.7);
-		font-size: 0.9em;
-		line-height: 1.7;
-		margin-bottom: 1em;
-	}
-	.lm-lista {
-		list-style: none;
-		padding: 0;
-		margin-bottom: 1.5em;
-	}
-	.lm-lista li {
-		color: rgba(255,255,255,0.8);
-		font-size: 0.88em;
-		padding: 0.3em 0;
-		padding-left: 1.2em;
-		position: relative;
-	}
-	.lm-lista li::before {
-		content: '✓';
-		position: absolute;
-		left: 0;
-		color: var(--accent);
-	}
-	.lm-form {
-		display: flex;
-		gap: 0.5em;
-		flex-wrap: wrap;
-	}
+	.lm-desc { color: rgba(255,255,255,0.6); font-size: 0.9em; line-height: 1.7; margin-bottom: 1.2em; }
+	.lm-lista { list-style: none; padding: 0; margin-bottom: 2em; }
+	.lm-lista li { color: rgba(255,255,255,0.7); font-size: 0.88em; padding: 0.3em 0 0.3em 1.2em; position: relative; }
+	.lm-lista li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); }
+	.lm-form { display: flex; gap: 0.5em; flex-wrap: wrap; margin-bottom: 0.8em; }
 	.lm-form input[type="email"] {
 		flex: 1;
-		min-width: 180px;
-		padding: 0.8em 1em;
+		min-width: 160px;
+		padding: 0.9em 1.2em;
+		background: rgba(255,255,255,0.08);
 		border: 1px solid rgba(255,255,255,0.2);
-		background: rgba(255,255,255,0.1);
 		color: white;
 		border-radius: 3px;
+		font-family: var(--font-sans);
 		font-size: 0.9em;
 		outline: none;
+		transition: border-color 0.2s;
 	}
-	.lm-form input::placeholder { color: rgba(255,255,255,0.4); }
+	.lm-form input::placeholder { color: rgba(255,255,255,0.3); }
 	.lm-form input:focus { border-color: var(--accent); }
 	.lm-form button {
 		background: var(--accent);
 		color: white;
 		border: none;
-		padding: 0.8em 1.5em;
+		padding: 0.9em 1.6em;
 		border-radius: 3px;
+		font-family: var(--font-sans);
+		font-weight: 500;
 		font-size: 0.9em;
 		cursor: pointer;
 		white-space: nowrap;
 		transition: background 0.2s;
 	}
 	.lm-form button:hover { background: var(--accent-dark); }
-	.lm-note {
-		font-size: 0.75em !important;
-		color: rgba(255,255,255,0.4) !important;
-		margin-top: 0.5em !important;
-		margin-bottom: 0 !important;
-	}
-
-	/* ── GUÍA PRINCIPIANTES ── */
-	.guia {
-		padding: 6em 0;
-		background: var(--bg-cream);
-		border-bottom: 1px solid var(--border);
-		text-align: center;
-	}
-	.guia-inner h2 {
-		font-size: 2em;
-		color: var(--color-title);
-		margin-bottom: 2em;
-		letter-spacing: -0.02em;
-	}
-	.guia-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1.5em;
-		margin-bottom: 2.5em;
-		text-align: left;
-	}
-	.guia-item {
-		background: white;
-		border-radius: 6px;
-		padding: 1.5em;
-		display: flex;
-		gap: 1em;
-		align-items: flex-start;
-	}
-	.guia-num {
-		font-size: 1.8em;
-		font-weight: 700;
-		color: #e8e4e0;
-		line-height: 1;
-		flex-shrink: 0;
-		margin-top: -0.1em;
-	}
-	.guia-item p {
-		font-size: 0.9em;
-		color: var(--color-body);
-		line-height: 1.6;
-		margin: 0;
-	}
+	.lm-nota { font-size: 0.75em; color: rgba(255,255,255,0.3); margin: 0; }
 
 	/* ── NEWSLETTER ── */
-	.newsletter-wrap {
-		padding: 6em 0;
-		background: white;
-	}
+	.newsletter-wrap { padding: 8em 0; background: var(--bg-cream); }
 
-	/* ── RESPONSIVE ── */
+	/* ── RESPONSIVE MÓVIL ── */
 	@media (max-width: 900px) {
-		.hero { grid-template-columns: 1fr; min-height: auto; }
-		.hero-text { padding: 3em 1.5em; }
-		.hero-img-wrap { height: 50vw; max-height: 400px; }
-		.tesuena-inner { grid-template-columns: 1fr; gap: 2em; }
-		.tesuena-img-wrap { order: -1; }
-		.tesuena-img { aspect-ratio: 16/9; }
+		.historia-inner,
 		.leadmagnet-inner { grid-template-columns: 1fr; }
-		.leadmagnet-img-wrap { height: 280px; }
+		.historia-img-wrap { height: 60vw; max-height: 360px; }
+		.leadmagnet-img-wrap { height: 55vw; max-height: 320px; }
+		.historia-texto { padding: 3em 2em; }
+		.leadmagnet-texto { padding: 3em 2em; }
 		.needs-grid { grid-template-columns: 1fr; }
 		.need-card { border-right: none !important; }
-		.need-card:last-child { border-bottom: none; }
 		.need-card:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
 		.need-card:last-child { border-bottom: none; }
-		.guia-grid { grid-template-columns: 1fr; }
-		.carta { padding: 2em; }
+	}
+	@media (max-width: 640px) {
+		.hero { height: 85vh; min-height: 460px; }
+		.hero-overlay { padding: 2.5em 1.5em; }
+		.tesuena { padding: 5em 0; }
+		.favoritos { padding: 5em 0; }
+		.newsletter-wrap { padding: 5em 0; }
+		.lm-form { flex-direction: column; }
+		.lm-form button { width: 100%; }
 	}
 </style>
