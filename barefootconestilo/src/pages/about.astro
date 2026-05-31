@@ -1,0 +1,88 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Newsletter from '../components/Newsletter.astro';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead
+			title="Sobre mí — Barefoot con Estilo"
+			description="La historia detrás de Barefoot con Estilo: zapatos bonitos, pies sanos y cero horas perdidas buscando."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="about">
+				<h1>Hola, soy la persona detrás de Barefoot con Estilo 👋</h1>
+
+				<p>
+					Durante años sufrí dolores en los pies. Y durante años también fui víctima del mismo dilema:
+					quería llevar zapatos bonitos, modernos, que combinaran bien con mi ropa — pero mi podólogo
+					me decía que necesitaba calzado más natural, con espacio para los dedos, sin tacón.
+				</p>
+
+				<p>
+					Ahí descubrí el mundo barefoot. Y me encantó la idea... hasta que empecé a buscar opciones.
+				</p>
+
+				<h2>El problema que nadie resuelve bien</h2>
+				<p>
+					La mayoría de zapatos barefoot son técnicos, pensados para corredores, con colores
+					apagados y formas que no combinan con nada. Encontrar un barefoot bonito de verdad
+					requería horas de investigación, webs poco fiables y más de un susto con marcas
+					fraudulentas que se publicitan en Instagram y desaparecen al cabo de un mes.
+				</p>
+
+				<p>
+					Así que decidí hacer ese trabajo yo — y compartirlo aquí.
+				</p>
+
+				<h2>Qué encontrarás en esta web</h2>
+				<ul>
+					<li><strong>Reviews honestas</strong> de zapatos barefoot que he investigado en profundidad</li>
+					<li><strong>Guías de compra</strong> por categoría: oficina, casual, botas, sandalias</li>
+					<li><strong>Outfits reales</strong> con barefoot para el día a día</li>
+					<li><strong>Marcas verificadas</strong> y alertas sobre webs que NO merecen tu dinero</li>
+					<li><strong>Consejos de salud del pie</strong> para quienes empiezan la transición barefoot</li>
+				</ul>
+
+				<h2>Sobre los enlaces de afiliados</h2>
+				<p>
+					Esta web contiene enlaces de afiliados. Si compras a través de ellos, recibo una pequeña
+					comisión sin ningún coste adicional para ti. Esto me permite dedicar tiempo a investigar
+					y escribir contenido de calidad. Solo recomiendo productos en los que confío.
+				</p>
+
+				<div class="newsletter-cta">
+					<Newsletter variant="compact" />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.about h1 {
+		font-size: 2em;
+		margin-bottom: 0.8em;
+	}
+	.about h2 {
+		font-size: 1.4em;
+		color: var(--accent-dark);
+		margin-top: 1.5em;
+	}
+	.about ul {
+		padding-left: 1.5em;
+	}
+	.about ul li {
+		margin-bottom: 0.5em;
+	}
+	.newsletter-cta {
+		margin-top: 2.5em;
+	}
+</style>

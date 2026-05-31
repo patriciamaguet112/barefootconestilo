@@ -1,0 +1,53 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-content">
+		<p class="footer-tagline">👣 Barefoot con Estilo — Zapatos que cuidan tus pies sin renunciar a la moda</p>
+		<div class="footer-links">
+			<a href="/about">Sobre mí</a>
+			<a href="/blog">Artículos</a>
+			<a href="/newsletter">Newsletter</a>
+		</div>
+		<p class="footer-legal">
+			&copy; {today.getFullYear()} Barefoot con Estilo. Todos los derechos reservados.<br/>
+			<small>Esta web contiene enlaces de afiliados. Si compras a través de ellos, recibo una pequeña comisión sin coste adicional para ti.</small>
+		</p>
+	</div>
+</footer>
+<style>
+	footer {
+		padding: 3em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	.footer-content {
+		max-width: 720px;
+		margin: 0 auto;
+	}
+	.footer-tagline {
+		font-size: 1em;
+		color: rgb(var(--gray-dark));
+		margin-bottom: 1em;
+	}
+	.footer-links {
+		display: flex;
+		justify-content: center;
+		gap: 2em;
+		margin-bottom: 1.5em;
+	}
+	.footer-links a {
+		text-decoration: none;
+		color: var(--accent);
+	}
+	.footer-links a:hover {
+		color: var(--accent-dark);
+	}
+	.footer-legal {
+		font-size: 0.8em;
+		color: rgb(var(--gray));
+		line-height: 1.5;
+	}
+</style>

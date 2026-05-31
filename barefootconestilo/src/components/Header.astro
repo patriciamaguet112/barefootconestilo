@@ -1,0 +1,97 @@
+---
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<div class="header-inner">
+		<nav class="nav-left">
+			<HeaderLink href="/blog">Artículos</HeaderLink>
+			<HeaderLink href="/marcas">Marcas</HeaderLink>
+		</nav>
+		<a href="/" class="logo">👣 Barefoot con Estilo</a>
+		<nav class="nav-right">
+			<HeaderLink href="/about">Sobre mí</HeaderLink>
+			<a href="/newsletter" class="btn-newsletter">Newsletter</a>
+		</nav>
+		<button class="mobile-menu-btn" aria-label="Menú">☰</button>
+	</div>
+</header>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background: white;
+		border-bottom: 1px solid #e8e4e0;
+	}
+	.header-inner {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 2em;
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2em;
+	}
+	.logo {
+		font-size: 1.05em;
+		font-weight: 700;
+		color: #1a1a1a;
+		text-decoration: none;
+		letter-spacing: 0.01em;
+		white-space: nowrap;
+	}
+	.nav-left,
+	.nav-right {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		flex: 1;
+	}
+	.nav-right {
+		justify-content: flex-end;
+	}
+	nav a {
+		padding: 0.4em 0.8em;
+		color: #444;
+		text-decoration: none;
+		font-size: 0.9em;
+		border-radius: 4px;
+		transition: color 0.15s;
+		border-bottom: none;
+	}
+	nav a:hover {
+		color: #1a1a1a;
+	}
+	nav a.active {
+		color: var(--accent);
+		border-bottom: none;
+	}
+	.btn-newsletter {
+		background: #1a1a1a !important;
+		color: white !important;
+		padding: 0.5em 1.2em !important;
+		border-radius: 20px;
+		font-size: 0.85em !important;
+		transition: background 0.2s !important;
+	}
+	.btn-newsletter:hover {
+		background: var(--accent) !important;
+	}
+	.mobile-menu-btn {
+		display: none;
+		background: none;
+		border: none;
+		font-size: 1.4em;
+		cursor: pointer;
+		color: #1a1a1a;
+	}
+	@media (max-width: 720px) {
+		.nav-left { display: none; }
+		.nav-right { display: none; }
+		.mobile-menu-btn { display: block; }
+		.header-inner { justify-content: space-between; }
+	}
+</style>
